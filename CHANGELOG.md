@@ -1,5 +1,71 @@
 # Changelog
 
+## 2026-12-10 - bump made by Claude
+
+### ImageMagick: 7.1.2-35 -> 7.1.2-37
+
+- Removed `0001-fix-zstd-pkgconfig-prefix.patch` from the port: upstream 7.1.2-37 no longer needs it.
+- Validated as a ZMediaService overlay port (Windows x64 clang-cl, shared CRT) before moving it into this registry.
+
+#### Security findings
+
+Upstream publishes 40 security advisories fixed in 7.1.2-36 and 7.1.2-37.  
+No CVE identifier was assigned yet when this bump was prepared: they are listed by GitHub advisory (GHSA) identifier, with their
+CWE identifiers when upstream specifies them.
+
+| Severity | Upstream fixes |
+| :------- | -------------: |
+| Critical | 0              |
+| High     | 8              |
+| Medium   | 24             |
+| Low      | 8              |
+| Total    | 40             |
+
+##### Fixed upstream
+
+| Severity | Upstream advisory                                                                                         | CWE               | First fixed in | Description                                                                               |
+| :------- | :-------------------------------------------------------------------------------------------------------- | :---------------- | :------------- | :---------------------------------------------------------------------------------------- |
+| High     | [GHSA-5545-xpgp-wj32](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-5545-xpgp-wj32) | -                 | 7.1.2-36       | Use After Free in ASHLAR encoder due to multi threading.                                  |
+| High     | [GHSA-7pvc-jpr7-9wxq](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7pvc-jpr7-9wxq) | CWE-681, CWE-787  | 7.1.2-36       | Heap Buffer Over-Write in EXR decoder.                                                    |
+| High     | [GHSA-8c8r-vjh3-j578](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8c8r-vjh3-j578) | CWE-122, CWE-787  | 7.1.2-36       | Heap Buffer Over-Write in MAC decoder.                                                    |
+| High     | [GHSA-f3r8-89f9-mx43](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f3r8-89f9-mx43) | CWE-362, CWE-416  | 7.1.2-36       | Use After Free in DOT decoder in multithreaded environment.                               |
+| High     | [GHSA-mqmh-65w8-fgjp](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-mqmh-65w8-fgjp) | CWE-787           | 7.1.2-36       | Heap Buffer Over-Write in Postscript decoders.                                            |
+| High     | [GHSA-rqg8-7wq4-54hj](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rqg8-7wq4-54hj) | CWE-681, CWE-787  | 7.1.2-36       | Heap Buffer Over-Write in ICON encoder.                                                   |
+| High     | [GHSA-5gg9-p566-q4cg](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-5gg9-p566-q4cg) | CWE-835           | 7.1.2-37       | Infinite Loop in MPC and MIFF decoders.                                                   |
+| High     | [GHSA-8gq7-vwh9-5pj8](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8gq7-vwh9-5pj8) | CWE-835           | 7.1.2-37       | Infinite loop in MVG decoder.                                                             |
+| Medium   | [GHSA-4cmr-g39q-mh38](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4cmr-g39q-mh38) | CWE-125, CWE-190  | 7.1.2-36       | Heap Buffer Over-Read in specific stream operation.                                       |
+| Medium   | [GHSA-4jg2-g974-7w79](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4jg2-g974-7w79) | CWE-125           | 7.1.2-36       | Heap Buffer Over-Read when decoding a PICT image and encoding it with the DPX encoder.    |
+| Medium   | [GHSA-6rm4-qg7h-vvc4](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-6rm4-qg7h-vvc4) | CWE-125           | 7.1.2-36       | Heap Buffer Over-Read and Null Pointer Dereference in draw operation.                     |
+| Medium   | [GHSA-8gpx-685q-62m9](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8gpx-685q-62m9) | CWE-476           | 7.1.2-36       | Uninitialized Pointer Dereference in MSL decoder.                                         |
+| Medium   | [GHSA-8xm2-q8hq-m68q](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8xm2-q8hq-m68q) | CWE-131, CWE-787  | 7.1.2-36       | Heap Buffer Over-Write when providing a specific argument to the ShearRotateImage method. |
+| Medium   | [GHSA-949m-6h6h-4gj2](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-949m-6h6h-4gj2) | CWE-908           | 7.1.2-36       | Information Disclosure in DJVU decoder.                                                   |
+| Medium   | [GHSA-c8x7-2x5c-m4gv](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-c8x7-2x5c-m4gv) | CWE-400           | 7.1.2-36       | Denial of service in MSVG decoder.                                                        |
+| Medium   | [GHSA-cf7p-m88c-h9jh](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-cf7p-m88c-h9jh) | CWE-787           | 7.1.2-36       | Heap Buffer Over-Write when encoding 12 bit images.                                       |
+| Medium   | [GHSA-cvrx-j29f-c5q9](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-cvrx-j29f-c5q9) | CWE-416           | 7.1.2-36       | Use After Free in splay tree when using it concurrently.                                  |
+| Medium   | [GHSA-g3c3-wcx5-7qrw](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-g3c3-wcx5-7qrw) | CWE-125           | 7.1.2-36       | Heap Buffer Over-Read in HEIC decoder.                                                    |
+| Medium   | [GHSA-h5qr-j3rh-p38h](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-h5qr-j3rh-p38h) | CWE-835           | 7.1.2-36       | Infinite Loop when providing invalid argument to the -rotational-blur option.             |
+| Medium   | [GHSA-p5vf-jpj8-mmhm](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-p5vf-jpj8-mmhm) | CWE-908           | 7.1.2-36       | Information Disclosure in MIFF decoder.                                                   |
+| Medium   | [GHSA-qw9c-mq27-w844](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qw9c-mq27-w844) | CWE-787           | 7.1.2-36       | Heap Buffer Over-Write when exporting pixel data.                                         |
+| Medium   | [GHSA-rm4h-gcc3-55wx](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rm4h-gcc3-55wx) | -                 | 7.1.2-36       | Information Disclosure in PGX and FITS decoder.                                           |
+| Medium   | [GHSA-vf87-6hhw-9hcj](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-vf87-6hhw-9hcj) | CWE-400, CWE-407  | 7.1.2-36       | Denial of service in FITS decoder.                                                        |
+| Medium   | [GHSA-w85x-jcrh-64rr](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-w85x-jcrh-64rr) | -                 | 7.1.2-36       | Use After Free in image registry when using it concurrently.                              |
+| Medium   | [GHSA-wp55-fj9p-xx9q](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-wp55-fj9p-xx9q) | CWE-125           | 7.1.2-36       | Heap Buffer Over-Read in WandView with specific thread settings.                          |
+| Medium   | [GHSA-2f4j-mw5x-pwj5](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2f4j-mw5x-pwj5) | CWE-908           | 7.1.2-37       | Information Disclosure in PICT decoder.                                                   |
+| Medium   | [GHSA-4245-c586-mpqr](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4245-c586-mpqr) | CWE-125           | 7.1.2-37       | Heap Buffer Over-Read in CIN and IPL encoders.                                            |
+| Medium   | [GHSA-4952-2pjg-h8h8](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4952-2pjg-h8h8) | CWE-476           | 7.1.2-37       | Null Pointer Dereference in WandView.                                                     |
+| Medium   | [GHSA-fhgm-cvxq-2mrx](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fhgm-cvxq-2mrx) | CWE-400           | 7.1.2-37       | Excessive CPU Consumption in MVG decoder.                                                 |
+| Medium   | [GHSA-mgx5-6pwr-j4wc](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-mgx5-6pwr-j4wc) | CWE-401           | 7.1.2-37       | Memory Leak in decoders that return an image upon failure.                                |
+| Medium   | [GHSA-qcxq-qcc7-c3v2](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qcxq-qcc7-c3v2) | CWE-787           | 7.1.2-37       | Heap Buffer Over-Write in PDB encoder.                                                    |
+| Medium   | [GHSA-vv46-hfqg-834x](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-vv46-hfqg-834x) | CWE-400           | 7.1.2-37       | Policy Bypass when decoding MIFF and MPC files.                                           |
+| Low      | [GHSA-58v3-cmwm-hj3w](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-58v3-cmwm-hj3w) | CWE-835           | 7.1.2-36       | Policy Bypass with -splice operation.                                                     |
+| Low      | [GHSA-5c63-85hh-8vpj](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-5c63-85hh-8vpj) | CWE-400           | 7.1.2-36       | Policy Bypass when doing a sub image search.                                              |
+| Low      | [GHSA-6r6f-x5h8-fw8h](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-6r6f-x5h8-fw8h) | CWE-22            | 7.1.2-36       | New security policy to prevent formatting placeholders has been added.                    |
+| Low      | [GHSA-j4x4-q2rm-qxjf](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-j4x4-q2rm-qxjf) | CWE-787           | 7.1.2-36       | Heap Buffer Over-Write in the C++ readImages and montage api.                             |
+| Low      | [GHSA-v56x-r6p7-8v88](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-v56x-r6p7-8v88) | -                 | 7.1.2-36       | Use After Free in MPC decoder.                                                            |
+| Low      | [GHSA-cpgh-gc9h-cj8q](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-cpgh-gc9h-cj8q) | CWE-787           | 7.1.2-37       | Heap Buffer Over-Write of single Quantum in -fx operation.                                |
+| Low      | [GHSA-qwpw-qfw4-242f](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qwpw-qfw4-242f) | CWE-400, CWE-1284 | 7.1.2-37       | Excessive CPU Consumption when attacker can supply the number of scenes in the filename.  |
+| Low      | [GHSA-xvrf-w5wx-j4q8](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-xvrf-w5wx-j4q8) | CWE-74, CWE-116   | 7.1.2-37       | Code Injection in MVG encoder.                                                            |
+
 ## 2026-11-11 - bump made by ChatGPT
 
 ### OTL: 4.0.502 -> 4.0.509

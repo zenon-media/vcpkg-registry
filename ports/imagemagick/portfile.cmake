@@ -5,11 +5,10 @@
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ImageMagick/ImageMagick
-    REF 7.1.2-35
-    SHA512 caba66e1e1265b280245d5bedf641570876bc7f2c7bbe9113981fd6c4eb677acca4ef6719c0ff9fe3b315e1621f526276ad912bfc9c56353d29c65c9261836ac
+    REF 7.1.2-37
+    SHA512 10c0d1945de2f0b16ac65a415a5cf4fb6965f7a00dacdc70d971366960281edafe91988cc369092f236afccd0a0c33e4b5a8b86e910c0023c3d68ed8d8466300
     HEAD_REF main
     PATCHES
-        patches/0001-fix-zstd-pkgconfig-prefix.patch
         patches/0002-fix-fallthrough-msvc-c-mode.patch
         patches/0003-fix-cppflags-crt-conflict.patch
         patches/0005-fix-warning-directive-msvc.patch
