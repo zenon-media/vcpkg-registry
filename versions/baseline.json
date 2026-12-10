@@ -9,7 +9,7 @@
       "port-version": 0
     },
     "imagemagick": {
-      "baseline": "7.1.2-35",
+      "baseline": "7.1.2-37",
       "port-version": 0
     },
     "lua53": {
